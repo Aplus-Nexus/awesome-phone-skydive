@@ -1,0 +1,49 @@
+name: Deploy Workers Static Assets
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh GitHub metrics"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Resolve production site URL
+        shell: bash
+        env:
+          CONFIGURED_SITE_URL: ${{ vars.SITE_URL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CONFIGURED_SITE_URL" ]; then
+            echo "SITE_URL=${CONFIGURED_SITE_URL%/}" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          SUBDOMAIN="$(curl --fail --silent --show-error \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/subdomain" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);if(!r.success||!r.result?.subdomain)process.exit(2);process.stdout.write(r.result.subdomain)})")"
+          echo "SITE_URL=https://awesome-phone-skydive.${SUBDOMAIN}.workers.dev" >> "$GITHUB_ENV"
+      - run: npm run validate:data
+      - run: npm run build
+      - name: Verify generated site origin
+        run: rg -F "$SITE_URL" dist/sitemap.xml >/dev/null
+      - name: Deploy static assets
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

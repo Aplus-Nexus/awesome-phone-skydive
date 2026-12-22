@@ -1,0 +1,14 @@
+---
+import type { Entry } from '../lib/catalog';
+import { entryPath, verificationLabel } from '../lib/catalog';
+const { entry, crosslisted = false } = Astro.props as { entry: Entry; crosslisted?: boolean };
+const stars = entry.metrics.star !== null ? entry.metrics.star.toLocaleString() + ' API stars' : entry.star_approx !== null ? '≈ ' + entry.star_approx.toLocaleString() + ' 手工参考' : 'Star 待核验';
+---
+<article class="entry-card" data-platform={entry.platform.join('|')} data-paid={entry.requires_paid_chatgpt} data-status={entry.status} data-distribution={entry.distribution}>
+  <div class="entry-card-top"><span class:list={['status-chip', verificationLabel(entry).toLowerCase().replaceAll(' ', '-')]}>{verificationLabel(entry)}</span>{crosslisted && <span class="cross-chip">CROSS-LISTED</span>}<span class="entry-stars">{stars}</span></div>
+  <h3><a href={entryPath(entry)}>{entry.name}</a></h3>
+  <p class="entry-platform">{entry.platform.join(' · ')}</p>
+  {(entry.slug === 'skyphone' || entry.slug === 'skydive-ios') && <p class="entry-name-note">SkyPhone AI beta（TestFlight，iOS 27 线索）与 qybaihe/skyphone（Android CLI / 宿主端工具）不是同一项目。TestFlight 归属待核实。</p>}
+  <p class="entry-note">{entry.subscription_note}</p>
+  <div class="entry-card-foot"><span>{entry.access_mode === 'needs_verification' ? '接入方式待核验' : entry.access_mode.replaceAll('_', ' ')}</span><a href={entryPath(entry)} aria-label={'查看 ' + entry.name + ' 详情'}>查看记录 <span aria-hidden="true">↗</span></a></div>
+</article>

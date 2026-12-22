@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { entries, groups, verificationLabel } from '../../lib/catalog';
+export function getStaticPaths() { return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } })); }
+const { entry } = Astro.props;
+const graph = [
+  { '@type': 'SoftwareSourceCode', name: entry.name, codeRepository: entry.repo_url ?? undefined, programmingLanguage: entry.name === 'qybaihe/skyphone' ? 'Rust' : undefined, license: entry.license ?? entry.metrics.license ?? undefined, description: entry.subscription_note, operatingSystem: entry.platform.join(', '), dateModified: entry.metrics.pushed_at?.slice(0, 10) ?? undefined, additionalProperty: [{ '@type': 'PropertyValue', name: '接入方式', value: entry.access_mode }, { '@type': 'PropertyValue', name: 'ChatGPT 资格', value: entry.requires_paid_chatgpt }, { '@type': 'PropertyValue', name: '分发方式', value: entry.distribution }, { '@type': 'PropertyValue', name: '状态', value: entry.status }, { '@type': 'PropertyValue', name: '许可证', value: entry.license ?? entry.metrics.license ?? '待核验' }, { '@type': 'PropertyValue', name: 'GitHub stars', value: entry.metrics.star ?? entry.star_approx ?? '待核验' }, { '@type': 'PropertyValue', name: '最新 Release', value: entry.metrics.latest_release ?? '待核验' }, { '@type': 'PropertyValue', name: '最近推送', value: entry.metrics.pushed_at?.slice(0, 10) ?? '待核验' }, { '@type': 'PropertyValue', name: '最后验证', value: entry.last_verified }, { '@type': 'PropertyValue', name: '已知限制', value: entry.known_limitations }, { '@type': 'PropertyValue', name: '证据入口', value: entry.evidence_url }] },
+  { '@type': 'CreativeWork', name: entry.name + ' 公开核验记录', dateModified: entry.last_verified, citation: entry.evidence_url, description: entry.known_limitations },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: new URL('/', Astro.site).toString() }, { '@type': 'ListItem', position: 2, name: groups[entry.group].title, item: new URL('/layers/' + entry.group + '/', Astro.site).toString() }, { '@type': 'ListItem', position: 3, name: entry.name }] },
+];
+const manualEvidence = entry.star_as_of === 'needs_verification' ? '待核验' : entry.star_as_of;
+const metricsTime = entry.metrics.fetched_at ? new Date(entry.metrics.fetched_at).toISOString() : null;
+---
+<SiteLayout title={entry.name + ' — 手机接入 Skydive 项目记录'} description={entry.subscription_note} path={'/projects/' + entry.slug + '/'} jsonLd={graph}>
+  <section class="project-hero">
+    <a class="back-link" href={'/layers/' + entry.group + '/'}>← 返回{groups[entry.group].title}</a>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href={'/layers/' + entry.group + '/'}>{groups[entry.group].title}</a><span aria-hidden="true">/</span><span aria-current="page">{entry.name}</span></nav>
+    <div class="project-title-row"><div><p class="kicker">项目记录 / {entry.group}</p><h1>{entry.name}</h1><p class="project-subtitle">{entry.platform.join(' · ')}</p></div><span class:list={['status-chip', verificationLabel(entry).toLowerCase().replaceAll(' ', '-')]}>{verificationLabel(entry)}</span></div>
+    {entry.slug === 'freefall' && <aside class="disambiguation-box"><p class="kicker">同名仓库消歧</p><h2>此处收录的是 colonelpanic8/freefall</h2><p>它提供 Skydive 客户端与 Android APK，Android 控制可依赖 Shizuku 或 local Portal。walidboulanouar/freefall 是桌面 BYOK 项目，并不直连 Skydive。shubs-d/Freefall 是 Windows / Linux 本地优先项目。</p></aside>}
+    {entry.slug === 'skyphone' && <aside class="disambiguation-box warning-box"><p class="kicker">名称辨析 / 资格冲突</p><h2>SkyPhone AI beta 与 qybaihe/skyphone 不是一回事</h2><p>TestFlight 的 SkyPhone AI beta（iOS 27 线索）与此 Android CLI / 宿主端仓库无关，TestFlight 归属仍待核实。</p><p><strong>Plus 资格待核实</strong>：README 声称支持 ChatGPT Plus，与 OpenAI 官方排除 Plus 的资格说明冲突。不能据此保证 Plus 可用。</p></aside>}
+    {entry.slug === 'pocketdive' && <aside class="disambiguation-box"><p class="kicker">底层路线辨析</p><h2>Pocketdive 桥接官方 Skydive</h2><p>它远程连接 Mac 上已具备资格的 OpenAI Skydive。Rikinshah787/open-skydive 使用 BYOK API，按 API 用量计费。两者底层路线不同。</p><p><a href="/projects/open-skydive/">查看 open-skydive 记录 ↗</a></p></aside>}
+    {entry.slug === 'open-skydive' && <aside class="disambiguation-box"><p class="kicker">底层路线辨析</p><h2>BYOK API 路线，与 Pocketdive 不同</h2><p>Rikinshah787/open-skydive 使用 Gemini Live 或 OpenAI Realtime API Key 并按 API 用量计费。Pocketdive 远程桥接 Mac 上已开通资格的官方 Skydive。</p><p>手机浏览器控制能力仍待核验，相关功能未经证实。</p><p><a href="/projects/pocketdive/">查看 Pocketdive 记录 ↗</a></p></aside>}
+    <div class="project-facts">
+      <article class="fact-card"><span>接入方式</span><strong>{entry.access_mode === 'needs_verification' ? '待核验' : entry.access_mode.replaceAll('_', ' ')}</strong></article>
+      <article class="fact-card"><span>ChatGPT 付费资格</span><strong>{entry.requires_paid_chatgpt === 'true' ? '需要' : entry.requires_paid_chatgpt === 'false' ? '不需要' : entry.requires_paid_chatgpt === 'partial' ? '部分流程依赖' : '待核验'}</strong><p>{entry.subscription_note}</p></article>
+      <article class="fact-card"><span>分发方式</span><strong>{entry.distribution === 'needs_verification' ? '待核验' : entry.distribution}</strong></article>
+      <article class="fact-card"><span>许可证</span><strong>{entry.license ?? entry.metrics.license ?? '待核验'}</strong><p>{entry.license ? '手工核验字段' : entry.metrics.license ? 'GitHub API 指标' : '待核验'}</p></article>
+      <article class="fact-card"><span>GitHub stars</span><strong>{entry.metrics.star?.toLocaleString() ?? entry.star_approx?.toLocaleString() ?? '待核验'}</strong><p>{metricsTime ? '指标抓取 ' + metricsTime.slice(0, 10) : '手工口径 ' + manualEvidence}</p></article>
+      <article class="fact-card"><span>最近推送</span><strong>{entry.metrics.pushed_at ? entry.metrics.pushed_at.slice(0, 10) : '待核验'}</strong><p>last_verified：{entry.last_verified}</p></article>
+      <article class="fact-card"><span>最新 Release</span><strong>{entry.metrics.latest_release ?? '待核验'}</strong></article>
+      <article class="fact-card"><span>仓库</span>{entry.repo_url ? <a href={entry.repo_url} target="_blank" rel="noreferrer">GitHub 源码 ↗</a> : <strong>待核验</strong>}</article>
+    </div>
+  </section>
+  <section class="limitations-section section-pad"><div><p class="kicker">完整记录 / 限制与门槛</p><h2>使用前要知道</h2></div><p class="limitations-copy">{entry.known_limitations}</p><div class="evidence-line"><span>证据入口</span><a href={entry.evidence_url} target="_blank" rel="noreferrer">{entry.evidence_url} ↗</a></div></section>
+  {entry.slug === 'skydive-ios' && <section class="ios-note section-pad"><div class="ios-note-mark">iOS</div><div><p class="kicker">相关线索待核验</p><h2>SkyPhone AI beta 归属尚未确认</h2><p>报告中提到的 TestFlight 包不能归为本仓库已发布功能。其 iOS 27 要求与本地 VPN 线索仍需独立核验。</p></div></section>}
+</SiteLayout>

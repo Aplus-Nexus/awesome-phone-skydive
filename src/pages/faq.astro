@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { faqs } from '../lib/catalog';
+const graph = { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
+---
+<SiteLayout title="常见问题 — Awesome Phone Skydive" description="手机接入 Skydive 的设备门槛、订阅资格、仓库消歧和数据口径。" path="/faq/" jsonLd={graph}>
+  <section class="page-hero faq-hero"><a class="back-link" href="/">← 返回总览</a><p class="kicker">FAQ / 事实口径</p><h1>先核对前提，<br /><em>再开始连接</em></h1><p class="page-lede">关于设备资格、项目路线、同名仓库与数据更新的常见问题。</p></section>
+  <section class="faq-page section-pad"><div class="faq-list">{faqs.map((faq, index) => <details class="faq-item" open={index === 0}><summary><span>{String(index + 1).padStart(2, '0')}</span>{faq.question}</summary><p>{faq.answer}</p></details>)}</div><aside class="faq-method"><p class="kicker">核验日期</p><strong>2026-12-22</strong><p>规则会随官方产品和项目仓库变化。自动指标与人工判断分开记录。</p></aside></section>
+</SiteLayout>

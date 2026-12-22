@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { entries, groupIds, groups, groupFaqs, type GroupId } from '../../lib/catalog';
+export function getStaticPaths() {
+  return groupIds.map((id) => ({ params: { group: id }, props: { id } }));
+}
+const { id } = Astro.props as { id: GroupId };
+const group = groups[id];
+const baseEntries = entries.filter((entry) => entry.group === id);
+const isNative = id === 'native_app';
+const visibleEntries = isNative ? [...baseEntries, ...entries.filter((entry) => entry.slug === 'freefall')] : baseEntries;
+const platforms = [...new Set(visibleEntries.flatMap((entry) => entry.platform))].sort();
+const subscriptions = [...new Set(visibleEntries.map((entry) => entry.requires_paid_chatgpt))].sort();
+const statuses = [...new Set(visibleEntries.map((entry) => entry.status))].sort();
+const distributions = [...new Set(visibleEntries.map((entry) => entry.distribution))].sort();
+const graph = [
+  { '@type': 'CollectionPage', name: group.title + ' — Awesome Phone Skydive', description: group.description, mainEntity: { '@type': 'ItemList', numberOfItems: visibleEntries.length, itemListElement: visibleEntries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, name: entry.name, url: new URL('/projects/' + entry.slug + '/', Astro.site).toString() })) } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: new URL('/', Astro.site).toString() }, { '@type': 'ListItem', position: 2, name: group.title }] },
+  { '@type': 'FAQPage', mainEntity: groupFaqs[id].map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+];
+---
+<SiteLayout title={group.title + ' — 手机接入 Skydive'} description={group.description} path={'/layers/' + id + '/'} jsonLd={graph}>
+  <section class="page-hero group-hero">
+    <a class="back-link" href="/">← 返回总览</a>
+    <p class="kicker">接入层 / {id}</p>
+    <h1>{group.title}<span> / {group.eyebrow}</span></h1>
+    <p class="page-lede">{group.description}</p>
+    <div class="question-band"><span>本组回答</span><strong>{group.question}</strong><span>最高门槛</span><strong>{group.gate}</strong></div>
+    {id === 'local_inference' && <p class="observation-note large">当前 0 个可部署开源仓库，观察槽位。演示线索保留在目录中，以便持续核验。</p>}
+  </section>
+  <section class="layer-content section-pad">
+    <div class="filter-panel">
+      <div><p class="kicker">范围控制</p><h2>筛选本组记录</h2></div>
+      <label>平台<select data-filter="platform"><option value="">全部平台</option>{platforms.map((value) => <option value={value}>{value}</option>)}</select></label>
+      <label>付费资格<select data-filter="paid"><option value="">全部</option>{subscriptions.map((value) => <option value={value}>{value === 'true' ? '需要' : value === 'false' ? '不需要' : value === 'partial' ? '部分依赖' : '待核验'}</option>)}</select></label>
+      <label>状态<select data-filter="status"><option value="">全部状态</option>{statuses.map((value) => <option value={value}>{value}</option>)}</select></label>
+      <label>分发<select data-filter="distribution"><option value="">全部方式</option>{distributions.map((value) => <option value={value}>{value}</option>)}</select></label>
+      <button class="reset-filters" type="button" data-reset>重置</button>
+    </div>
+    <p class="result-count" aria-live="polite"><strong data-result-count>{visibleEntries.length}</strong> / {visibleEntries.length} 条记录</p>
+    <div class="compare-table-wrap" tabindex="0" aria-label="项目对比表，可横向滚动"><table class="compare-table"><caption>本组项目条件与验证状态</caption><thead><tr><th scope="col">项目</th><th scope="col">平台</th><th scope="col">接入方式</th><th scope="col">订阅资格</th><th scope="col">分发</th><th scope="col">状态</th></tr></thead><tbody>{visibleEntries.map((entry) => <tr data-compare-row data-platform={entry.platform.join('|')} data-paid={entry.requires_paid_chatgpt} data-status={entry.status} data-distribution={entry.distribution}><th scope="row"><a href={'/projects/' + entry.slug + '/'}>{entry.name}</a>{isNative && entry.slug === 'freefall' && <span class="cross-chip inline-chip">CROSS-LISTED</span>}</th><td>{entry.platform.join(', ')}</td><td>{entry.access_mode}</td><td>{entry.requires_paid_chatgpt}</td><td>{entry.distribution}</td><td>{entry.status}</td></tr>)}</tbody></table></div>
+    <div class="entry-grid layer-entry-grid">{visibleEntries.map((entry) => <EntryCard entry={entry} crosslisted={isNative && entry.slug === 'freefall'} />)}</div>
+    <p class="empty-state" data-empty hidden>当前组合没有匹配记录，请调整筛选条件。</p>
+  </section>
+  <section class="group-faq-section section-pad"><div class="section-heading"><div><p class="kicker">本组常见问题</p><h2>判断前提</h2></div></div><div class="faq-list">{groupFaqs[id].map((faq, index) => <details class="faq-item"><summary><span>{String(index + 1).padStart(2, '0')}</span>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
+  <script>
+    const root = document.querySelector('.layer-content');
+    const controls = [...root.querySelectorAll('select[data-filter]')];
+    const cards = [...root.querySelectorAll('.entry-card')];
+    const rows = [...root.querySelectorAll('[data-compare-row]')];
+    const count = root.querySelector('[data-result-count]');
+    const empty = root.querySelector('[data-empty]');
+    function applyFilters() {
+      let visible = 0;
+      const active = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.value]));
+      const matches = (item) => (!active.platform || item.dataset.platform.split('|').includes(active.platform)) && (!active.paid || item.dataset.paid === active.paid) && (!active.status || item.dataset.status === active.status) && (!active.distribution || item.dataset.distribution === active.distribution);
+      for (const item of [...cards, ...rows]) { const show = matches(item); item.hidden = !show; if (show && item.matches('.entry-card')) visible += 1; }
+      count.textContent = String(visible);
+      empty.hidden = visible !== 0;
+    }
+    for (const control of controls) control.addEventListener('change', applyFilters);
+    root.querySelector('[data-reset]').addEventListener('click', () => { for (const control of controls) control.value = ''; applyFilters(); controls[0].focus(); });
+  </script>
+</SiteLayout>

@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { decisions, entries, groups, groupIds, entryPath, type GroupId } from '../lib/catalog';
+const counts = Object.fromEntries(groupIds.map((id) => [id, entries.filter((entry) => entry.group === id).length])) as Record<GroupId, number>;
+const recent = entries.filter((entry) => entry.metrics.pushed_at).sort((a, b) => (b.metrics.pushed_at ?? '').localeCompare(a.metrics.pushed_at ?? '')).slice(0, 4);
+const decisionRows = decisions.map((row, index) => ({ '@type': 'ListItem', position: index + 1, name: row.scenario, description: row.choice + '。' + row.condition }));
+const graph = [
+  { '@type': 'WebSite', name: 'Awesome Phone Skydive', url: Astro.site?.toString() ?? 'http://localhost:4321/' },
+  { '@type': 'Organization', name: 'Awesome Phone Skydive', url: Astro.site?.toString() ?? 'http://localhost:4321/' },
+  { '@type': 'Dataset', name: 'Phone access to Skydive decision index', description: '十条手机、桌面桥接与本地推理观察记录，含平台、订阅条件、分发与已知限制。', keywords: ['Skydive', 'Android', 'iOS', 'mobile agent'], variableMeasured: ['platform', 'access mode', 'subscription', 'distribution', 'license', 'known limitations'], measurementTechnique: '公开仓库记录、维护者材料与 GitHub API 指标分层维护。', hasPart: decisionRows },
+];
+---
+<SiteLayout title="Awesome Phone Skydive — 手机接入 Skydive 的决策索引" description="按接入方式比较手机使用 Skydive 的项目、门槛、订阅资格与已知限制。" jsonLd={graph}>
+  <section class="hero-wrap">
+    <div class="hero-main">
+      <p class="kicker"><span class="pulse"></span> 社区生态 / 决策索引 / 2026.12</p>
+      <h1>手机怎样接入<br /><em>Skydive</em></h1>
+      <p class="hero-summary">按接入方式比较手机端项目，先看门槛、账号资格与数据流向，再决定从哪里开始。</p>
+      <a class="hero-action" href="#decision-table">从场景开始选择 <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="hero-side" aria-label="收录范围">
+      <div class="scope-number">10<span>条记录</span></div>
+      <p>原生 App、CLI 推流、浏览器中继与本地推理观察项</p>
+      <div class="scope-rule"></div>
+      <p class="scope-micro">每条记录都把证据与限制放在一起</p>
+    </aside>
+  </section>
+
+  <section class="official-strip" aria-label="OpenAI 官方资格基线">
+    <div class="official-label"><span class="official-dot"></span> 官方资格基线 <span>核验 2026-12-22</span></div>
+    <p>OpenAI 官方（截至 2026-12-22 可核验）：Skydive 仅 macOS 26+，不含 ChatGPT Plus，Pro 仅 EEA / UK / CH 外，Business Premium 全球可用。</p>
+  </section>
+
+  <section class="decision-section section-pad" id="decision-table">
+    <div class="section-heading"><div><p class="kicker">01 / 按场景判断</p><h2>你要完成什么？</h2></div><p>六种常见目标。每项建议附带关键前提与代价。</p></div>
+    <div class="ledger-shell">
+      <div class="ledger-toolbar"><span>决策表 / 10 条生态记录</span><span>场景 → 入口 → 约束</span></div>
+      <div class="ledger-scroll" tabindex="0" aria-label="手机接入 Skydive 决策表，可横向滚动">
+        <table class="decision-table"><caption>按目标选择项目及需接受的限制</caption>
+          <thead><tr><th scope="col">你的场景</th><th scope="col">建议入口</th><th scope="col">前提与必须接受的代价</th></tr></thead>
+      <tbody>{decisions.map((row, index) => <tr><th scope="row"><span class="row-index">{String(index + 1).padStart(2, '0')}</span>{row.scenario}</th><td>{index === 1 ? <><a href="/projects/skyphone/">qybaihe/skyphone（宿主驱动 + 免费 MCP 工具）</a><span> 或 </span><a href="/projects/freefall/">colonelpanic8/freefall（APK + Shizuku）</a></> : <a href={entryPath(entries.find((entry) => entry.slug === row.slug)!)}>{row.choice}</a>}<span aria-hidden="true"> ↗</span></td><td>{row.condition}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="table-hint">手机上左右滑动查看全部列</p>
+    </div>
+  </section>
+
+  <section class="groups-section section-pad" id="groups">
+    <div class="section-heading"><div><p class="kicker">02 / 接入层</p><h2>四条路线，四类前提</h2></div><p>从运行位置入手。组内再比较平台、分发和资格条件。</p></div>
+    <div class="group-grid">
+      {groupIds.map((id, index) => { const group = groups[id]; const crossCount = id === 'native_app' || id === 'cli_stream' ? 1 : 0; return <a class:list={['group-tile', 'group-' + id]} href={'/layers/' + id + '/'}><div class="group-tile-top"><span class="group-code">0{index + 1} / {id}</span><span class="tile-arrow" aria-hidden="true">↗</span></div><h3>{group.title}</h3><p class="group-eyebrow">{group.eyebrow}</p><p class="group-description">{group.description}</p><div class="group-meta"><span>{counts[id]} 个主归属条目{crossCount ? ' + ' + crossCount + ' 个跨组条目' : ''}</span><span>{group.gate}</span></div>{id === 'native_app' && <p class="cross-note">含 1 个跨组条目（colonelpanic8/freefall）</p>}{id === 'cli_stream' && <p class="cross-note">含 1 个跨组条目（Android APK 交叉标注至原生 App）</p>}{id === 'local_inference' && <p class="observation-note">当前 0 个可部署开源仓库，观察槽位</p>}</a>; })}
+    </div>
+  </section>
+
+  <section class="recent-section section-pad">
+    <div class="section-heading"><div><p class="kicker">03 / 最近活动</p><h2>仓库近期提交</h2></div><p>按 GitHub API 的 pushed_at 排序。此字段表示仓库推送时间，不代表功能已核实。</p></div>
+    <div class="recent-list">{recent.map((entry) => <a class="recent-row" href={entryPath(entry)}><span class="recent-name">{entry.name}</span><span class="recent-group">{groups[entry.group].title}</span><time datetime={entry.metrics.pushed_at!}>{new Date(entry.metrics.pushed_at!).toISOString().slice(0, 10)}</time><span class="recent-release">{entry.metrics.latest_release ? 'Release ' + entry.metrics.latest_release : '查看变更'} ↗</span></a>)}</div>
+  </section>
+
+  <section class="ios-note section-pad"><div class="ios-note-mark">iOS</div><div><p class="kicker">名称辨析</p><h2>SkyPhone AI beta 与 skyphone 仓库无关</h2><p>TestFlight 上的 SkyPhone AI beta（iOS 27 线索）与 qybaihe/skyphone（Android CLI / 宿主端工具）是不同项目。TestFlight 归属仍待核实。</p></div><a href="/projects/skyphone/">查看 skyphone 记录 ↗</a></section>
+</SiteLayout>

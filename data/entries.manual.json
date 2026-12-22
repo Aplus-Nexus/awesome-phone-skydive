@@ -1,0 +1,208 @@
+[
+  {
+    "name": "fundotinc/joyride",
+    "repo_url": "https://github.com/fundotinc/joyride",
+    "group": "native_app",
+    "platform": [
+      "Android",
+      "Smart Glasses"
+    ],
+    "access_mode": "native_app",
+    "requires_paid_chatgpt": "true",
+    "subscription_note": "README 镜像称仅限 EU/CH/UK 外的 ChatGPT Pro；OpenAI 官方另含全球 Business Premium，待核实 Joyride 兼容性",
+    "distribution": "github_release",
+    "license": "MIT",
+    "star_approx": 796,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "需 ARM64 + Android 13+；单次会话 10 分钟自动结束；期间向 OpenAI 发送屏幕与麦克风音频；点 Stop 仅结束会话，Joyride Controls 无障碍服务仍开启需手动关闭；社区反馈额度消耗快、长任务易失败、每次启动弹录屏框（可用 ADB 跳过）；796 stars/184 forks 取自 mfy-lifeline.com（未标抓取日期；任务说明提供的 2026-12-20 参考值约 722，待直查）",
+    "evidence_url": "https://github.com/fundotinc/joyride",
+    "status": "active"
+  },
+  {
+    "name": "JosssphZhou/poki",
+    "repo_url": "https://github.com/JosssphZhou/poki",
+    "group": "native_app",
+    "platform": [
+      "iOS",
+      "iPadOS",
+      "iPhone Duo"
+    ],
+    "access_mode": "native_app",
+    "requires_paid_chatgpt": "partial",
+    "subscription_note": "支持 ChatGPT Plus/Pro 登录，也支持 Anthropic/OpenAI/Gemini/DeepSeek/OpenRouter/OpenCode Go 或兼容 OpenAI 的 API Key，非强绑 Skydive",
+    "distribution": "desktop_setup_sideload",
+    "license": "AGPL-3.0",
+    "star_approx": 2900,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "非 App Store 分发；首次需经 Mac（macOS 14+）或 Win x64 USB 安装 Poki Setup（免费 Apple 账号每 7 天续签）；需开开发者模式、自动化模式及本地 VPN 将 10.7.0.1 回环至本机；GitHub API 已核对 LICENSE 为 AGPL-3.0；GitHub API 精确 star 数与旧索引页的约 2.9k 参考值均随时间变化",
+    "evidence_url": "https://github.com/JosssphZhou/poki",
+    "status": "active"
+  },
+  {
+    "name": "JuanQuenga/skydive-ios",
+    "repo_url": "https://github.com/JuanQuenga/skydive-ios",
+    "group": "native_app",
+    "platform": [
+      "iOS"
+    ],
+    "access_mode": "native_app",
+    "requires_paid_chatgpt": "needs_verification",
+    "subscription_note": "演示说明仅写连接 ChatGPT 账号；若直连 OpenAI Skydive 后端则需 Pro 或 Business Premium，待核查 README",
+    "distribution": "source_build",
+    "license": null,
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "个人非官方实验项目（SwiftUI + Metal + WebRTC，2 位贡献者）；非 App Store 分发，需 Fork 并用 Xcode 27 编译直装或侧载签名 IPA、开开发者模式并配对；Trendshift 记录 12/19–12/21 新增 +18 stars、0 forks、0 合并 PR（总 star 待直查）；归属未证实的 TestFlight 包 SkyPhone AI 另要求 iOS 27 与本地 VPN",
+    "evidence_url": "https://github.com/JuanQuenga/skydive-ios",
+    "status": "prototype"
+  },
+  {
+    "name": "MiG-NJU/MiniSkydive",
+    "repo_url": "https://github.com/MiG-NJU/MiniSkydive",
+    "group": "native_app",
+    "platform": [
+      "Android",
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "access_mode": "needs_verification",
+    "requires_paid_chatgpt": "needs_verification",
+    "subscription_note": "仓库含 .env.example 与 config.toml，具体后端模型与收费依赖待核查 README",
+    "distribution": "needs_verification",
+    "license": "Apache-2.0",
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "公开报道证实支持全双工语音及 macOS/Windows/Linux/Android/MCP/Skill 形态，标称约 320 ms 延迟（非独立评测）；Android 11+、独立 Kotlin 应用、离线语音、触控手势、屏幕标注与桌面 ADB 复用后端细节未在本次可检索页面中证实；旧快照记录 49 stars（任务说明提供的 2026-12-21 参考值约 451，待直查）",
+    "evidence_url": "https://github.com/MiG-NJU/MiniSkydive",
+    "status": "active"
+  },
+  {
+    "name": "qybaihe/skyphone",
+    "repo_url": "https://github.com/qybaihe/skyphone",
+    "group": "cli_stream",
+    "platform": [
+      "Android",
+      "Emulator",
+      "iOS",
+      "macOS",
+      "Windows"
+    ],
+    "access_mode": "cli_stream",
+    "requires_paid_chatgpt": "partial",
+    "subscription_note": "本地 7 个 MCP 工具与 --dry-run 干跑无需付费计划；实时 Skydive 操控需付费 ChatGPT（README 称支持 Plus/Pro/ProMax，与 OpenAI 官方排除 Plus 冲突，待核实）",
+    "distribution": "github_release",
+    "license": null,
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "未见独立 Android App，仅宿主端 Rust CLI/桌面 App（v0.1.0，零转码 scrcpy-server v5.1 + WebRTC）；无确认弹窗、无应用白名单、无速率限制；macOS 未签名需解除 quarantine，Win 触发 SmartScreen；小米/OPPO/vivo 等需开厂商 USB 模拟点击开关；iOS 检测范围（真机/模拟器）待核实；自测启动 1.4–2.3 s、单步中位 0.93 s；Trendshift 首页示单日 +200（任务说明提供的 2026-12-22 参考值约 576，待直查）",
+    "evidence_url": "https://github.com/qybaihe/skyphone",
+    "status": "active"
+  },
+  {
+    "name": "colonelpanic8/freefall",
+    "repo_url": "https://github.com/colonelpanic8/freefall",
+    "group": "cli_stream",
+    "platform": [
+      "Android",
+      "Linux",
+      "Windows"
+    ],
+    "access_mode": "cli_stream",
+    "requires_paid_chatgpt": "true",
+    "subscription_note": "实时会话需具 Skydive 权限的 ChatGPT / Codex 账号并消耗额度（桌面端支持离线 Test overlay）",
+    "distribution": "github_release",
+    "license": "MIT",
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "跨平台 Rust WebRTC 薄客户端（已发 v0.14.0）；Android 提供独立 APK 并依赖 Shizuku 免 Root 或 local Portal（可交叉关联 native_app）；实时会话向 OpenAI 推流屏幕并操控已登录应用，官方提醒关闭敏感窗口；注意与同名 walidboulanouar/freefall 及 shubs-d/Freefall 区分；ergini.com 快照 83、Trendshift 12/15–12/18 新增 +153（任务说明提供的 12/18 参考值约 227，待直查）",
+    "evidence_url": "https://colonelpanic8.github.io/freefall/",
+    "status": "active"
+  },
+  {
+    "name": "Samraaj/Pocketdive",
+    "repo_url": "https://github.com/Samraaj/Pocketdive",
+    "group": "browser_relay",
+    "platform": [
+      "Browser",
+      "iOS",
+      "macOS"
+    ],
+    "access_mode": "browser_relay",
+    "requires_paid_chatgpt": "true",
+    "subscription_note": "自身无 AI，仅远程桥接 Mac 端已开通资格的 OpenAI Skydive（Pro 或 Business Premium）",
+    "distribution": "browser_plus_source_build",
+    "license": "GPL-3.0",
+    "star_approx": 213,
+    "star_as_of": "2026-12-20",
+    "last_verified": "2026-12-22",
+    "known_limitations": "仅限 Apple Silicon Mac（菜单应用标 macOS 14+，但底层 Skydive 强制 macOS 26+），Intel Mac 不支持语音与自动屏幕共享；仅浏览屏幕免构建，语音控制必须从源码本地构建 Mac 菜单应用；独立 beta（截至 12/20 有 2 个 open issues）；配对服务源码公开但默认托管链路延迟与安全性、Android 浏览器兼容性待直查 README",
+    "evidence_url": "https://www.opensourcealternatives.to/item/pocketdive",
+    "status": "prototype"
+  },
+  {
+    "name": "Rikinshah787/open-skydive",
+    "repo_url": "https://github.com/Rikinshah787/open-skydive",
+    "group": "browser_relay",
+    "platform": [
+      "macOS"
+    ],
+    "access_mode": "needs_verification",
+    "requires_paid_chatgpt": "false",
+    "subscription_note": "接入 Gemini Live 或 OpenAI Realtime API Key（按 API 计费），无需 ChatGPT Skydive 订阅",
+    "distribution": "needs_verification",
+    "license": null,
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "实验性 Rust 项目（1 位贡献者）；Medium 报道称支持 42 ms 设备端反射、skills 与 MCP（无第三方实测）；是否真实支持手机浏览器控制 macOS 未获证实，若无该功能应移出手机端索引；仓库精确 URL 与 LICENSE 待直查；Trendshift 记录 12/14–12/17 新增 +19 stars、+3 forks、40 合并 PR",
+    "evidence_url": "https://trendshift.io/repositories/417917",
+    "status": "prototype"
+  },
+  {
+    "name": "Meta Ray-Ban Display 眼镜投屏演示（@TheCreatorAbove）",
+    "repo_url": null,
+    "group": "browser_relay",
+    "platform": [
+      "Smart Glasses",
+      "macOS"
+    ],
+    "access_mode": "wearable_relay",
+    "requires_paid_chatgpt": "true",
+    "subscription_note": "通过眼镜投屏并语音操控 Mac 端官方 OpenAI Skydive",
+    "distribution": "demo_only",
+    "license": null,
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "穿戴显示投屏演示（非浏览器），2026-12-17 发帖，未发现公开源码仓库或复现步骤；30 fps 与 75 ms 延迟为创作者自述，无独立验证",
+    "evidence_url": "https://www.androidauthority.com/openai-skydive-android-port-3748007/",
+    "status": "demo_only"
+  },
+  {
+    "name": "Paolo Rosson Galaxy Z Fold8 本地复刻演示",
+    "repo_url": null,
+    "group": "local_inference",
+    "platform": [
+      "Foldable",
+      "Android"
+    ],
+    "access_mode": "local_inference",
+    "requires_paid_chatgpt": "false",
+    "subscription_note": "报道称全部 AI 推理运行在手机本地，不依赖云端订阅",
+    "distribution": "demo_only",
+    "license": null,
+    "star_approx": null,
+    "star_as_of": "needs_verification",
+    "last_verified": "2026-12-22",
+    "known_limitations": "非官方单机演示（12-18 媒体报道，任务线索提及 12-17），未发现公开 GitHub 仓库、端侧模型名称、内存门槛或性能基准",
+    "evidence_url": "https://tech.ifeng.com/c/8ywpMGaNuMv",
+    "status": "demo_only"
+  }
+]
