@@ -42,4 +42,4 @@
 - GitHub CLI 的 OAuth 会话仍未完成，但系统 Git HTTPS 凭据已验证可以以 Aplus-Nexus 身份访问 GitHub API。仓库已创建并推送，Actions 已自动触发首次部署。
 - Cloudflare Wrangler 登录尚未完成，`npx wrangler whoami` 仍显示未认证。
 - GitHub Actions 首次部署运行已触发，但在 `Resolve production site URL` 步骤失败，因为仓库尚未配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。Cloudflare secrets、SITE_URL、成功部署、线上 smoke test、AI Crawl Control 检查与 v0.1.0 tag 仍待 Cloudflare 授权完成后执行。
-- Cloudflare 授权页已打开，需要完成 Cloudflare 登录并授权 Wrangler。不要将 Cloudflare API token 写入仓库或聊天。
+- Cloudflare OAuth 登录页已在 Microsoft Edge 打开，Wrangler 尚未收到授权回调。需要在页面完成 Cloudflare 登录并批准 Wrangler。不要将 Cloudflare API token 写入仓库或聊天。
