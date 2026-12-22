@@ -10,7 +10,7 @@
 - 本地预览：Astro 开发服务器可访问 `http://127.0.0.1:4321/`；首页已在 Edge 打开检查，首页、分组、条目、Markdown 与 sitemap 端点均返回 HTTP 200。
 - Node.js v26.11.1、npm 11.20.0、Git 2.50.1、GitHub CLI 2.108.0、Wrangler 4.176.2 已安装。项目 taste-skill 已安装并应用视觉产物。
 - Wrangler 4.176.2 已安装。Cloudflare 线上账号尚未登录。
-- Git 本地仓库已初始化，主分支为 main。远程 GitHub 仓库尚未配置。
+- Git 本地仓库已发布到公开 GitHub 仓库 [Aplus-Nexus/awesome-phone-skydive](https://github.com/Aplus-Nexus/awesome-phone-skydive)，主分支为 main。
 
 ## 页面清单
 
@@ -39,7 +39,7 @@
 
 ## 外部发布与部署状态
 
-- GitHub CLI 登录尚未完成，`gh auth status` 显示未登录；公开 GitHub API 返回 `Aplus-Nexus/awesome-phone-skydive` 不存在，且本地尚无 Git remote。
-- Cloudflare Wrangler 登录尚未完成。Cloudflare GitHub OAuth 页面停在 `Aplus-Nexus` 账号会话验证，Wrangler 尚未取得 authorization code。
-- GitHub 仓库发布、Cloudflare Secrets 与 SITE_URL 配置、Actions 首次部署、线上 URL、线上 smoke test、AI Crawl Control 检查与 v0.1.0 tag 均待账号登录完成后执行。
-- 用户在 Edge 完成 GitHub 账号验证，并完成 Cloudflare 的 GitHub OAuth 授权后即可继续。不要将 Cloudflare API token 写入仓库或聊天。
+- GitHub CLI 的 OAuth 会话仍未完成，但系统 Git HTTPS 凭据已验证可以以 Aplus-Nexus 身份访问 GitHub API。仓库已创建并推送，Actions 已自动触发首次部署。
+- Cloudflare Wrangler 登录尚未完成，`npx wrangler whoami` 仍显示未认证。
+- GitHub Actions 首次部署运行已触发，但在 `Resolve production site URL` 步骤失败，因为仓库尚未配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。Cloudflare secrets、SITE_URL、成功部署、线上 smoke test、AI Crawl Control 检查与 v0.1.0 tag 仍待 Cloudflare 授权完成后执行。
+- Cloudflare 授权页已打开，需要完成 Cloudflare 登录并授权 Wrangler。不要将 Cloudflare API token 写入仓库或聊天。
